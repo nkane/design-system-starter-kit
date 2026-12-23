@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens.
+ *
+ * Two layers:
+ *   1. Palette: raw color scales. Never used directly by components.
+ *   2. Semantic: what a color is for (surface, text, accent, danger...).
+ *      Components only use these, so a theme only has to remap this layer.
+ *
+ * Tailwind 4 turns every --color-* in @theme into utilities, so the semantic
+ * tokens below are available as bg-surface, text-fg-muted, border-border...
+ */
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+
+  /* Palette: slate-blue neutrals */
+  --color-ink-0: oklch(0.99 0.003 260);
+  --color-ink-50: oklch(0.97 0.006 260);
+  --color-ink-100: oklch(0.93 0.01 260);
+  --color-ink-200: oklch(0.87 0.014 260);
+  --color-ink-300: oklch(0.78 0.018 260);
+  --color-ink-400: oklch(0.65 0.022 260);
+  --color-ink-500: oklch(0.53 0.024 260);
+  --color-ink-600: oklch(0.44 0.024 260);
+  --color-ink-700: oklch(0.36 0.022 260);
+  --color-ink-800: oklch(0.27 0.018 260);
+  --color-ink-900: oklch(0.2 0.014 260);
+  --color-ink-950: oklch(0.15 0.01 260);
+
+  /* Palette: teal accent */
+  --color-tide-50: oklch(0.97 0.02 190);
+  --color-tide-100: oklch(0.93 0.045 190);
+  --color-tide-200: oklch(0.87 0.08 190);
+  --color-tide-300: oklch(0.8 0.11 190);
+  --color-tide-400: oklch(0.71 0.12 190);
+  --color-tide-500: oklch(0.6 0.11 190);
+  --color-tide-600: oklch(0.51 0.095 190);
+  --color-tide-700: oklch(0.43 0.08 190);
+  --color-tide-800: oklch(0.35 0.064 190);
+  --color-tide-900: oklch(0.28 0.05 190);
+
+  /* Palette: status */
+  --color-ember-100: oklch(0.94 0.04 25);
+  --color-ember-500: oklch(0.6 0.2 25);
+  --color-ember-600: oklch(0.52 0.19 25);
+  --color-ember-700: oklch(0.45 0.16 25);
+  --color-ember-300: oklch(0.76 0.13 25);
+  --color-moss-100: oklch(0.94 0.05 150);
+  --color-moss-600: oklch(0.5 0.12 150);
+  --color-moss-700: oklch(0.43 0.1 150);
+  --color-moss-300: oklch(0.8 0.12 150);
+  --color-amber-100: oklch(0.95 0.06 85);
+  --color-amber-600: oklch(0.55 0.12 70);
+  --color-amber-700: oklch(0.47 0.1 70);
+  --color-amber-300: oklch(0.85 0.13 85);
+
+  /* Radius and shadow */
+  --radius-control: 0.5rem;
+  --radius-pill: 999px;
+  --shadow-focus: 0 0 0 3px var(--color-focus-ring);
+}
+
+/* Semantic tokens, light theme (default) */
+@theme inline {
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-on-accent: var(--fg-on-accent);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-fg: var(--accent-fg);
+  --color-danger: var(--danger);
+  --color-danger-hover: var(--danger-hover);
+  --color-danger-soft: var(--danger-soft);
+  --color-danger-fg: var(--danger-fg);
+  --color-success-soft: var(--success-soft);
+  --color-success-fg: var(--success-fg);
+  --color-warning-soft: var(--warning-soft);
+  --color-warning-fg: var(--warning-fg);
+  --color-focus-ring: var(--focus-ring);
+}
+
+:root {
+  --surface: var(--color-ink-0);
+  --surface-raised: white;
+  --surface-sunken: var(--color-ink-50);
+  --fg: var(--color-ink-900);
+  --fg-muted: var(--color-ink-600);
+  --fg-on-accent: white;
+  --border: var(--color-ink-200);
+  --border-strong: var(--color-ink-400);
+  --accent: var(--color-tide-700);
+  --accent-hover: var(--color-tide-800);
+  --accent-soft: var(--color-tide-100);
+  --accent-fg: var(--color-tide-800);
+  --danger: var(--color-ember-600);
+  --danger-hover: var(--color-ember-700);
+  --danger-soft: var(--color-ember-100);
+  --danger-fg: var(--color-ember-700);
+  --success-soft: var(--color-moss-100);
+  --success-fg: var(--color-moss-700);
+  --warning-soft: var(--color-amber-100);
+  --warning-fg: var(--color-amber-700);
+  --focus-ring: color-mix(in oklch, var(--color-tide-500) 45%, transparent);
+}
+
+[data-theme="dark"] {
+  --surface: var(--color-ink-950);
+  --surface-raised: var(--color-ink-900);
+  --surface-sunken: oklch(0.12 0.008 260);
+  --fg: var(--color-ink-50);
+  --fg-muted: var(--color-ink-300);
+  --fg-on-accent: var(--color-ink-950);
+  --border: var(--color-ink-800);
+  --border-strong: var(--color-ink-600);
+  --accent: var(--color-tide-300);
+  --accent-hover: var(--color-tide-200);
+  --accent-soft: color-mix(in oklch, var(--color-tide-500) 22%, transparent);
+  --accent-fg: var(--color-tide-200);
+  --danger: var(--color-ember-300);
+  --danger-hover: var(--color-ember-100);
+  --danger-soft: color-mix(in oklch, var(--color-ember-500) 22%, transparent);
+  --danger-fg: var(--color-ember-300);
+  --success-soft: color-mix(in oklch, var(--color-moss-600) 25%, transparent);
+  --success-fg: var(--color-moss-300);
+  --warning-soft: color-mix(in oklch, var(--color-amber-600) 25%, transparent);
+  --warning-fg: var(--color-amber-300);
+  --focus-ring: color-mix(in oklch, var(--color-tide-300) 50%, transparent);
+}
+
+body {
+  background: var(--surface);
+  color: var(--fg);
+  font-family: var(--font-sans);
+}
